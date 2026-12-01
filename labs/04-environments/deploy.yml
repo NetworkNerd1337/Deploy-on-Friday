@@ -1,0 +1,102 @@
+# Deploy workflow — build once, prove in staging, promote to production.
+#
+# This is the workflow Lab 04 installs. The build job builds the image once
+# and pushes two tags: sha-<short-sha> and staging. deploy-staging
+# smoke-tests the staging tag. deploy-prod runs only after staging passed
+# and a reviewer approved it, and promotes the SAME image by retagging it
+# as stable — it never rebuilds.
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/friday-app
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      short-sha: ${{ steps.sha.outputs.short-sha }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Short SHA of this commit
+        id: sha
+        run: |
+          echo "short-sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build and push the image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: app/Dockerfile
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:sha-${{ steps.sha.outputs.short-sha }}
+            ${{ env.IMAGE }}:staging
+
+  deploy-staging:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Smoke-test the staging image
+        run: |
+          docker pull ${{ env.IMAGE }}:staging
+          docker run -d --name staging-test -p 5000:5000 ${{ env.IMAGE }}:staging
+          sleep 5
+          curl -fsS http://127.0.0.1:5000/health
+          docker stop staging-test
+          docker rm staging-test
+
+  deploy-prod:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Promote the tested image to stable
+        run: |
+          docker pull ${{ env.IMAGE }}:sha-${{ needs.build.outputs.short-sha }}
+          docker tag ${{ env.IMAGE }}:sha-${{ needs.build.outputs.short-sha }} ${{ env.IMAGE }}:stable
+          docker push ${{ env.IMAGE }}:stable
+
+      - name: Smoke-test the stable image
+        run: |
+          docker pull ${{ env.IMAGE }}:stable
+          docker run -d --name prod-test -p 5000:5000 ${{ env.IMAGE }}:stable
+          sleep 5
+          curl -fsS http://127.0.0.1:5000/health
+          docker stop prod-test
+          docker rm prod-test

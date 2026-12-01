@@ -1,0 +1,13 @@
+# Staging — the build currently being proved.
+#
+# Run from the repository root:
+#   export GHCR_OWNER=$(gh api user --jq .login)
+#   docker compose -f labs/04-environments/docker-compose.staging.yml pull
+#   docker compose -f labs/04-environments/docker-compose.staging.yml up -d
+#   curl http://127.0.0.1:8080/health
+
+services:
+  app:
+    image: ghcr.io/${GHCR_OWNER}/friday-app:staging
+    ports:
+      - "8080:5000"
