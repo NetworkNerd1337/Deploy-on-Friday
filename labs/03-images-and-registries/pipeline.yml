@@ -1,0 +1,68 @@
+# Pipeline with registry publish — test, build, and push to GHCR.
+#
+# This is the pipeline Lab 03 installs. It replaces the Lab 02 pipeline.
+# The test job runs on every push and pull request. The publish job runs
+# only on pushes to main: it logs in to GHCR and pushes the image tagged
+# by commit SHA and as latest.
+
+name: Pipeline
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install -r requirements.txt
+
+      - name: Run the app tests
+        run: |
+          python3 -m pytest app/tests -v
+
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Short SHA of this commit
+        run: |
+          echo "SHORT_SHA=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build and push the image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: app/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/friday-app:sha-${{ env.SHORT_SHA }}
+            ghcr.io/${{ github.repository_owner }}/friday-app:latest

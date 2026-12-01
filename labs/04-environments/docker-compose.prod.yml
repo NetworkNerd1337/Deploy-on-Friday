@@ -1,0 +1,13 @@
+# Production — the build that passed staging and was approved.
+#
+# Run from the repository root:
+#   export GHCR_OWNER=$(gh api user --jq .login)
+#   docker compose -f labs/04-environments/docker-compose.prod.yml pull
+#   docker compose -f labs/04-environments/docker-compose.prod.yml up -d
+#   curl http://127.0.0.1:80/health
+
+services:
+  app:
+    image: ghcr.io/${GHCR_OWNER}/friday-app:stable
+    ports:
+      - "80:5000"

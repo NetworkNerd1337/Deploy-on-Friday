@@ -1,0 +1,41 @@
+# First pipeline — test and build the Friday App.
+#
+# This is the pipeline Lab 02 installs. It runs on every push and every
+# pull request, runs the tests, and builds the Docker image. It does NOT
+# push the image anywhere — Lab 03 adds the registry.
+
+name: Pipeline
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install -r requirements.txt
+
+      - name: Run the app tests
+        run: |
+          python3 -m pytest app/tests -v
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build the Docker image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: app/Dockerfile
+          push: false
