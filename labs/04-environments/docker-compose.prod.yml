@@ -1,4 +1,4 @@
-# Production — the build that passed staging and was approved.
+# Production: the build that passed staging and was approved.
 #
 # Run from the repository root:
 #   export GHCR_OWNER=$(gh api user --jq .login)

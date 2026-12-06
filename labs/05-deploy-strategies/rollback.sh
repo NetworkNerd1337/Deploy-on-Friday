@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# rollback.sh — send all proxy traffic back to blue and prove it.
+# rollback.sh, send all proxy traffic back to blue and prove it.
 #
 # Usage:
 #   bash rollback.sh

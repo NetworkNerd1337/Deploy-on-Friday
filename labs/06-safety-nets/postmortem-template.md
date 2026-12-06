@@ -1,7 +1,7 @@
-# Postmortem — Green deploy failed its health check, traffic stayed on blue
+# Postmortem: Green deploy failed its health check, traffic stayed on blue
 
 Worked example for the Lab 06 incident drill. Copy this file to
-`postmortem.md` and replace the facts below with your own drill's facts —
+`postmortem.md` and replace the facts below with your own drill's facts,
 the times, the versions, and the action items. Keep it blameless: name
 systems and decisions, never people.
 
@@ -15,14 +15,14 @@ No user ever saw the broken version.
 
 Times are from the drill, in local time.
 
-- 14:02 — Green rebuilt with `FORCE_UNHEALTHY=1` to simulate a bad deploy.
-- 14:03 — `health-gate.sh` run against green's health endpoint; failed
+- 14:02: Green rebuilt with `FORCE_UNHEALTHY=1` to simulate a bad deploy.
+- 14:03: `health-gate.sh` run against green's health endpoint; failed
   twelve times, exited non-zero.
-- 14:04 — Switch deliberately not run. Rollback script run instead;
+- 14:04: Switch deliberately not run. Rollback script run instead;
   confirmed the proxy was still serving blue.
-- 14:05 — Homepage checked: version 1.0.0, healthy.
-- 14:07 — `FORCE_UNHEALTHY=1` removed, green rebuilt.
-- 14:08 — Health gate passed; switch to green run; homepage showed
+- 14:05: Homepage checked: version 1.0.0, healthy.
+- 14:07: `FORCE_UNHEALTHY=1` removed, green rebuilt.
+- 14:08: Health gate passed; switch to green run; homepage showed
   version 1.0.1.
 
 ## Impact
@@ -33,7 +33,7 @@ moment of the switch until someone noticed and rolled back.
 
 ## Root cause
 
-The deploy itself was fine as a process — the failure was simulated, not
+The deploy itself was fine as a process; the failure was simulated, not
 accidental. The reason the incident had no impact is the health gate: the
 pipeline of record (switch only after a passing gate) held. The chain that
 matters is what would have happened without it: a bad container would have
@@ -57,11 +57,11 @@ someone noticing the errors.
 ## Action items
 
 Concrete changes, each with an owner. A good action item changes a system
-or a process — a checklist, a gate, a default — not a promise to be more
+or a process: a checklist, a gate, a default; not a promise to be more
 careful.
 
 - [ ] Make the switch script run the health gate itself, so a switch
-  without a passing gate is impossible — owner: the engineer who ran the
+  without a passing gate is impossible, owner: the engineer who ran the
   drill.
 - [ ] Add a deploy checklist to the repository runbook with the gate as a
-  required step — owner: the engineer who ran the drill.
+  required step: owner: the engineer who ran the drill.

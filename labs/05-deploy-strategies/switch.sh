@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# switch.sh — move all proxy traffic to blue or green.
+# switch.sh, move all proxy traffic to blue or green.
 #
 # Usage:
 #   bash switch.sh blue
@@ -7,7 +7,7 @@
 #
 # Rewrites the upstream server line in nginx.conf and reloads nginx.
 # No container is rebuilt or restarted. Gate the target first with
-# health-gate.sh — this script does not check health itself.
+# health-gate.sh, this script does not check health itself.
 
 set -eu
 

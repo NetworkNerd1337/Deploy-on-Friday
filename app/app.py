@@ -1,8 +1,8 @@
-"""Friday App — the demo application Deploy on Friday delivers.
+"""Friday App: the demo application Deploy on Friday delivers.
 
 Two routes:
   /        a page showing the app version and the build it came from
-  /health  JSON with status, version, and build — what load balancers,
+  /health  JSON with status, version, and build; what load balancers,
            health gates, and smoke tests check
 
 The version is how a deploy becomes visible: when the version on the

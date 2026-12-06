@@ -1,4 +1,4 @@
-# Pipeline with registry publish — test, build, and push to GHCR.
+# Pipeline with registry publish, test, build, and push to GHCR.
 #
 # This is the pipeline Lab 03 installs. It replaces the Lab 02 pipeline.
 # The test job runs on every push and pull request. The publish job runs

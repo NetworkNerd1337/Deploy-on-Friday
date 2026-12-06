@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# health-gate.sh — refuse to proceed until a health endpoint answers ok.
+# health-gate.sh, refuse to proceed until a health endpoint answers ok.
 #
 # Usage:
 #   bash health-gate.sh [url] [tries]

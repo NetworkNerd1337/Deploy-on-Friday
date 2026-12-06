@@ -1,4 +1,4 @@
-# Lab 05 — Deploy Strategies
+# Lab 05: Deploy Strategies
 
 ## Objective
 
@@ -9,14 +9,14 @@ roll back in seconds when the new copy is bad.
 ## What you will learn
 
 - What a reverse proxy and an upstream are
-- Blue-green, canary, and rolling deploys — and when to use each
+- Blue-green, canary, and rolling deploys, and when to use each
 - How a health gate turns "deploy and pray" into "deploy and prove"
 - How to roll back without rebuilding anything
 
 ## Prerequisites
 
 - Lab 04 done: you know what staging and production are
-- The app at version 1.0.1 (Lab 01) — blue runs 1.0.0, green runs 1.0.1,
+- The app at version 1.0.1 (Lab 01), blue runs 1.0.0, green runs 1.0.1,
   so you can see which copy is serving you
 
 ## Concepts
@@ -25,7 +25,7 @@ roll back in seconds when the new copy is bad.
 
 `nginx` sits in front of the app containers and decides which one answers
 each request. The app containers are the **upstream**; nginx is the proxy.
-Users only ever talk to nginx on port 80 — they never see the app
+Users only ever talk to nginx on port 80; they never see the app
 containers directly. That separation is what makes every strategy in this
 lab possible: changing where traffic goes is a one-line change in nginx,
 not a redeploy.
@@ -47,7 +47,7 @@ rolling pattern is the same health gate applied one container at a time.
 
 Every switch in this lab is gated on `/health`. Before traffic moves to a
 new copy, `health-gate.sh` curls that copy's health endpoint until it
-answers `ok` — or gives up and refuses. A deploy that fails its health
+answers `ok`: or gives up and refuses. A deploy that fails its health
 check never receives traffic. That is the whole trick: the gate, not the
 switch, is what makes deploys safe.
 
@@ -61,15 +61,15 @@ cd labs/05-deploy-strategies
 
 ### 1. Read the setup
 
-- `docker-compose.yml` — three services: `blue` (version 1.0.0, port
+- `docker-compose.yml`: three services: `blue` (version 1.0.0, port
   8001), `green` (version 1.0.1, port 8002), and `proxy` (nginx, port 80).
   Each app container has a health check, and the proxy waits for both to
   be healthy before it starts.
-- `nginx.conf` — the active proxy config. The `upstream app` block names
+- `nginx.conf`: the active proxy config. The `upstream app` block names
   the container currently serving traffic. Right now it says `blue`.
-- `nginx-canary.conf` — the same proxy, but with traffic split 90/10
+- `nginx-canary.conf`: the same proxy, but with traffic split 90/10
   between blue and green.
-- `switch.sh`, `rollback.sh`, `health-gate.sh` — the three scripts you will
+- `switch.sh`, `rollback.sh`, `health-gate.sh`; the three scripts you will
   use. Read them; each one is under 20 lines.
 
 ### 2. Start blue, green, and the proxy
@@ -85,7 +85,7 @@ curl http://127.0.0.1:8001/health
 curl http://127.0.0.1:8002/health
 ```
 
-Both should answer `ok` — blue with version `1.0.0`, green with `1.0.1`.
+Both should answer `ok`: blue with version `1.0.0`, green with `1.0.1`.
 Now check the proxy:
 
 ```bash
@@ -97,7 +97,7 @@ The proxy answers with version `1.0.0`: traffic is going to blue.
 
 ### 3. Blue-green switch
 
-Gate green first — never switch to a copy you have not health-checked:
+Gate green first: never switch to a copy you have not health-checked:
 
 ```bash
 bash health-gate.sh http://127.0.0.1:8002/health
@@ -106,7 +106,7 @@ curl http://127.0.0.1:80/
 ```
 
 The homepage now shows version `1.0.1`. The switch was a one-line change
-in `nginx.conf` plus a reload — no container was rebuilt or restarted, and
+in `nginx.conf` plus a reload; no container was rebuilt or restarted, and
 the deploy took about a second.
 
 Switch back, the same way:
@@ -134,7 +134,7 @@ Now hit the homepage twenty times and count which version answers:
 for i in $(seq 1 20); do curl -s http://127.0.0.1:80/ | grep -o '1\.0\.[01]'; done | sort | uniq -c
 ```
 
-Expected output (the exact counts vary — weights are per-request, not exact):
+Expected output (the exact counts vary, weights are per-request, not exact):
 
 ```text
   18 1.0.0
@@ -167,12 +167,12 @@ docker compose up -d --build green
 bash health-gate.sh http://127.0.0.1:8002/health
 ```
 
-The gate fails — twelve tries, no healthy answer — and exits non-zero.
+The gate fails: twelve tries, no healthy answer, and exits non-zero.
 Green is broken, and because the gate failed, you do not switch. Traffic
 stays on blue, users never notice, and the drill is already a success: the
 bad deploy was caught before it served anyone.
 
-Now roll back — which, in blue-green, means confirming you are still on
+Now roll back: which, in blue-green, means confirming you are still on
 blue and proving it:
 
 ```bash

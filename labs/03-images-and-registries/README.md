@@ -1,4 +1,4 @@
-# Lab 03 — Images and Registries
+# Lab 03: Images and Registries
 
 ## Objective
 
@@ -23,7 +23,7 @@ specific version back down.
 ### Image, tag, digest
 
 A Docker image is a packed filesystem plus metadata. A **registry** is a
-server that stores images — GHCR is GitHub's, and it is free for public
+server that stores images: GHCR is GitHub's, and it is free for public
 images. You refer to an image by name and **tag**:
 
 ```text
@@ -55,7 +55,7 @@ Two rules follow from the table:
 
 ### Where the registry login comes from
 
-In the pipeline, the login uses `GITHUB_TOKEN` — a token GitHub creates
+In the pipeline, the login uses `GITHUB_TOKEN`; a token GitHub creates
 fresh for every workflow run. It can push to GHCR because the workflow
 declares `packages: write` permission. You never create, paste, or store
 this token; GitHub manages it. On your own machine, the lab uses the token
@@ -85,7 +85,7 @@ docker images friday-app
 ```
 
 You should see your image tagged `sha-<short-sha>`. The tag names the
-exact commit it was built from — check that the short SHA matches
+exact commit it was built from, check that the short SHA matches
 `git rev-parse --short HEAD`.
 
 ### 3. Replace the pipeline with the registry version
@@ -117,7 +117,7 @@ exactly the permissions it needs and no more.
 ### 4. Pull a specific version back
 
 Wait for the run to go green, then pull the exact image the pipeline
-pushed — using the short SHA of the commit you just pushed:
+pushed: using the short SHA of the commit you just pushed:
 
 ```bash
 SHORT_SHA=$(git rev-parse --short HEAD)
@@ -134,11 +134,11 @@ Expected output:
 ```
 
 The `sha` field says `dev` because the image was built without a `GIT_SHA`
-build argument — the pipeline passes the commit SHA in Lab 04. What matters
+build argument: the pipeline passes the commit SHA in Lab 04. What matters
 here is that the version is `1.0.1`, the version you set in Lab 01, and
 that you pulled it by an exact tag rather than by `latest`.
 
-Record the tags you pushed in `pushed-tags.txt` in this directory — your
+Record the tags you pushed in `pushed-tags.txt` in this directory; your
 own record of what exists in the registry.
 
 ### 5. Make the package public
@@ -146,7 +146,7 @@ own record of what exists in the registry.
 GHCR packages start private. Open your package page
 (`https://github.com/users/<your-username>/packages/container/friday-app`),
 go to **Package settings**, and set visibility to **Public**. Until you do,
-anyone without your login — including a second machine of yours — gets a
+anyone without your login: including a second machine of yours, gets a
 401 pulling it.
 
 ### 6. Try a tag that does not exist
@@ -155,7 +155,7 @@ anyone without your login — including a second machine of yours — gets a
 docker pull ghcr.io/$GHCR_OWNER/friday-app:sha-0000000
 ```
 
-Docker answers `manifest unknown` — the registry has no image with that
+Docker answers `manifest unknown`; the registry has no image with that
 tag. That error is the registry telling you the truth: tags are exact, and
 a typo is a different image. This is why Lab 04 promotes by retagging a
 known-good image instead of typing a tag from memory.

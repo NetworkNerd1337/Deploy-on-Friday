@@ -1,4 +1,4 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 ## Objective
 
@@ -66,7 +66,7 @@ Install it from your distribution's packages if it is missing
 
 The GitHub CLI (`gh`) is how you check your GitHub login from the terminal,
 and it is how later labs find your username. Install it from
-[cli.github.com](https://cli.github.com/) — on Ubuntu/Debian:
+[cli.github.com](https://cli.github.com/): on Ubuntu/Debian:
 
 ```bash
 sudo apt install gh
@@ -91,7 +91,7 @@ You should see your username and `Logged in to github.com`.
 Open <https://github.com/NetworkNerd1337/Deploy-on-Friday> and click **Fork**.
 Forking gives you your own copy, so you can push branches and open pull
 requests against your own repository without touching anyone else's. The
-later labs run GitHub Actions on your fork — nothing runs on the upstream
+later labs run GitHub Actions on your fork; nothing runs on the upstream
 repository.
 
 ### 6. Clone your fork and install the Python packages

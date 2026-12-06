@@ -1,4 +1,4 @@
-# Lab 06 — Safety Nets
+# Lab 06: Safety Nets
 
 ## Objective
 
@@ -24,7 +24,7 @@ rollback and the postmortem.
 
 A **secret** is a credential the pipeline needs but must never show: a
 token, a password, a key. GitHub stores secrets encrypted and hands them to
-a workflow run as environment variables — masked in the logs, so even the
+a workflow run as environment variables, masked in the logs, so even the
 run's output cannot leak them.
 
 Three rules cover almost everything:
@@ -51,7 +51,7 @@ known vulnerabilities (CVEs) and reports each one with a severity:
 This lab adds a scan step to the pipeline between the build and the push:
 the image is built, scanned, and only pushed if no `CRITICAL` or `HIGH`
 vulnerability is found. A failing scan blocks the deploy the same way a
-failing test does — the bad image never reaches the registry.
+failing test does: the bad image never reaches the registry.
 
 A scan finding is not a lab failure. It is the scanner doing its job. When
 a scan fails, the fix is usually to update the base image or a dependency,
@@ -103,7 +103,7 @@ git push
 ```
 
 Watch the run. The `scan` job prints a table of what Trivy found. On a
-fresh `python:3.12-slim` image it should be short — often empty at
+fresh `python:3.12-slim` image it should be short, often empty at
 `CRITICAL`/`HIGH`. If it is not empty, read the table: each row names the
 package, the installed version, the fixed version, and the CVE. That table
 is the whole point of the step.
@@ -113,7 +113,7 @@ is the whole point of the step.
 To see what a failing scan looks like, temporarily lower the bar: in your
 copy of `pipeline.yml`, change `severity: CRITICAL,HIGH` to
 `severity: CRITICAL,HIGH,MEDIUM,LOW` and push. The scan now fails on
-anything Trivy finds at any severity — which, on a real base image, is
+anything Trivy finds at any severity, which, on a real base image, is
 usually something. Read the failing table, then revert the change and push
 again. The run goes green.
 
@@ -140,11 +140,11 @@ git push origin main
 
 GitHub refuses. That refusal is the safety net working. From here on,
 every change goes through a pull request, a green pipeline, and an
-approval — which is exactly the flow the capstone practices.
+approval: which is exactly the flow the capstone practices.
 
 ### 4. The incident drill
 
-Break production on purpose, then recover it — on the clock, and with the
+Break production on purpose, then recover it, on the clock, and with the
 postmortem afterwards.
 
 1. In `labs/05-deploy-strategies`, switch traffic to green, then make
@@ -164,10 +164,10 @@ You just did an incident: detection, rollback, fix, verification.
 Copy `postmortem-template.md` in this directory to `postmortem.md` and
 replace the example facts with your drill's facts: what happened, when,
 what the impact was, and what you will change. The template is a worked
-example from the Lab 05 drill — use its shape, not its numbers. Keep it
+example from the Lab 05 drill, use its shape, not its numbers. Keep it
 blameless: name the missing check, not the person. One concrete action is
-enough — for example, "make the switch script run the health gate itself,
-so a switch without a passing gate is impossible" — if it is a change to
+enough: for example, "make the switch script run the health gate itself,
+so a switch without a passing gate is impossible"; if it is a change to
 the process, not a promise to be more careful.
 
 `postmortem.md` is gitignored, so it stays on your machine. Real

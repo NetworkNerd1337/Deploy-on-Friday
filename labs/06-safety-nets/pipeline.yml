@@ -1,4 +1,4 @@
-# Final pipeline — test, scan, then publish to GHCR.
+# Final pipeline: test, scan, then publish to GHCR.
 #
 # This is the pipeline Lab 06 installs. It replaces the Lab 03 pipeline.
 # The test job runs on every push and pull request. The scan job builds

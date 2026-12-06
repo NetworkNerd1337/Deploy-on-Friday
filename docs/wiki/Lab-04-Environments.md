@@ -1,16 +1,16 @@
-# Lab 04 — Environments
+# Lab 04: Environments
 
-Give the app two places to live — staging and production — and make promotion the only way code reaches production.
+Give the app two places to live, staging and production, and make promotion the only way code reaches production.
 
 > **Purpose:** staging proves a build; production only ever receives a build staging already proved.
 
 | Time | Level | You need first |
 | --- | --- | --- |
-| 1–2 hours | Intermediate | Lab 03 done (the pipeline publishes `sha-` tags to GHCR). |
+| 1 to 2 hours | Intermediate | Lab 03 done (the pipeline publishes `sha-` tags to GHCR). |
 
 ## What it teaches
 
-- What a GitHub environment is, and what protection rules do — especially the approval gate on production.
+- What a GitHub environment is, and what protection rules do, especially the approval gate on production.
 - The promotion pattern: retag the tested image, never rebuild it. If the pipeline rebuilt the image, the thing in production would not be the thing staging tested.
 - Why a human approval sits between staging and production, and how a pipeline waits for one.
 
@@ -28,8 +28,8 @@ The complete steps live in the repository: [labs/04-environments/README.md](http
 ## Common gotchas
 
 - **The run never pauses for approval.** The reviewer must be set on the `production` environment, not on the workflow. Check Settings → Environments → production → Required reviewers.
-- **The prod job runs without staging.** It cannot — `deploy-prod` has `needs: deploy-staging`. If staging failed, the pipeline stops there. That wall is the feature.
+- **The prod job runs without staging.** It cannot: `deploy-prod` has `needs: deploy-staging`. If staging failed, the pipeline stops there. That wall is the feature.
 - **`GHCR_OWNER` is unset.** The Compose files build the image name from that variable. Export it first: `export GHCR_OWNER=$(gh api user --jq .login)`.
 - **Port 80 is already in use.** Another service on your machine owns it. Stop that service, or run the production Compose file with a different published port for the check.
 
-**Next:** [Lab 05 — Deploy Strategies](Lab-05-Deploy-Strategies)
+**Next:** [Lab 05: Deploy Strategies](Lab-05-Deploy-Strategies)

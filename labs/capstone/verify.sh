@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# verify.sh — prove a deployed Friday App is the version you expect.
+# verify.sh, prove a deployed Friday App is the version you expect.
 #
 # Usage:
 #   bash labs/capstone/verify.sh <base-url> <expected-version>
@@ -9,7 +9,7 @@
 #
 # Checks /health (status ok, version matches) and /about (returns 200
 # and contains the version). Exits 0 only if every check passes. A failed
-# /about check after a rollback is the correct result — it proves the
+# /about check after a rollback is the correct result; it proves the
 # feature is really gone.
 
 set -u

@@ -1,4 +1,4 @@
-# Staging — the build currently being proved.
+# Staging: the build currently being proved.
 #
 # Run from the repository root:
 #   export GHCR_OWNER=$(gh api user --jq .login)

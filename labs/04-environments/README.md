@@ -1,8 +1,8 @@
-# Lab 04 — Environments
+# Lab 04: Environments
 
 ## Objective
 
-Give the app two places to live — staging and production — and make
+Give the app two places to live, staging and production, and make
 promotion the only way code reaches production. Staging proves a build;
 production only ever receives a build staging already proved.
 
@@ -25,7 +25,7 @@ production only ever receives a build staging already proved.
   port, no real users. Its job is to catch what the tests missed.
 - **Production** is the real thing. Its job is to stay up.
 
-Both environments run the same image format — the only differences are the
+Both environments run the same image format; the only differences are the
 tag they pull and the port they listen on:
 
 | Environment | Image tag | Port |
@@ -48,10 +48,10 @@ points at the exact image staging proved.
 ### The approval gate
 
 GitHub **environments** are named deployment targets with their own rules.
-This lab creates two — `staging` and `production` — and puts a rule on
+This lab creates two: `staging` and `production`, and puts a rule on
 `production`: a deployment cannot proceed until a named reviewer approves
 it. The pipeline pauses at that step and waits. No approval, no production
-deploy — even if every test passed. That pause is the point: it is the one
+deploy: even if every test passed. That pause is the point: it is the one
 place where a human is allowed to say "not yet".
 
 ## Steps
@@ -61,24 +61,24 @@ place where a human is allowed to say "not yet".
 In your fork on GitHub, go to **Settings → Environments → New environment**
 and create one named `staging`. Create a second named `production`. On
 `production`, click **Required reviewers** and add your own username, then
-save. Staging gets no reviewers — anything that passes the tests may go
+save. Staging gets no reviewers, anything that passes the tests may go
 there automatically.
 
 ### 2. Read the deploy workflow
 
 Open `deploy.yml` in this directory. It has three jobs:
 
-1. **build** — builds the image once, pushes `sha-<short-sha>` and
+1. **build**: builds the image once, pushes `sha-<short-sha>` and
    `staging`.
-2. **deploy-staging** — runs in the `staging` environment: pulls
+2. **deploy-staging**: runs in the `staging` environment: pulls
    `staging`, starts it, curls `/health`, stops it. If the health check
    fails, the job fails and the pipeline stops here.
-3. **deploy-prod** — runs in the `production` environment, needs
+3. **deploy-prod**: runs in the `production` environment, needs
    `deploy-staging` to have passed. It retags the `sha-` image as `stable`,
    pushes it, and smoke-tests `stable`.
 
 Notice the `needs:` lines: `deploy-prod` cannot run unless
-`deploy-staging` passed. That is the promotion rule written as code — you
+`deploy-staging` passed. That is the promotion rule written as code; you
 cannot reach production without going through staging first, no matter who
 you are or how urgent it feels.
 
@@ -116,14 +116,14 @@ Expected output:
 ```
 
 The `sha` field says `dev` here because the build job does not pass a
-`GIT_SHA` build argument yet — Lab 06's final pipeline does. The version
+`GIT_SHA` build argument yet: Lab 06's final pipeline does. The version
 is what matters: it is the version staging proved.
 
 ### 5. Approve production
 
 After `deploy-staging` passes, the run reaches `deploy-prod` and pauses:
 the Actions page shows "Review deployments" and waits for you. Click it,
-review what is about to deploy — the same `sha-` tag staging just proved —
+review what is about to deploy (the same `sha-` tag staging just proved)
 and approve it.
 
 The job then retags that image as `stable` and smoke-tests it. When the
@@ -139,19 +139,19 @@ docker compose -f labs/04-environments/docker-compose.prod.yml down
 ```
 
 The homepage at <http://127.0.0.1:80/> shows the version you approved.
-Port 80 needs no port number in the URL — that is the small, visible
+Port 80 needs no port number in the URL; that is the small, visible
 difference between staging and production.
 
 ### 7. Try to skip staging
 
 Look at the workflow: `deploy-prod` has `needs: deploy-staging`. There is
-no way to run it without staging passing first — not by re-running the job,
+no way to run it without staging passing first; not by re-running the job,
 not by pushing directly. If you want to see it, break a test on a branch,
 open a pull request, and watch the pipeline stop before staging. That wall
 is the feature.
 
-Record what you deployed — which `sha-` tag went to staging, which to
-production, and who approved it — in `deploy-report.md` in this directory.
+Record what you deployed: which `sha-` tag went to staging, which to
+production, and who approved it, in `deploy-report.md` in this directory.
 
 ## Expected output
 

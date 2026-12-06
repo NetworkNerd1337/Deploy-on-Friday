@@ -1,9 +1,9 @@
-# Lab 02 — First Pipeline
+# Lab 02: First Pipeline
 
 ## Objective
 
 Build your first GitHub Actions workflow: every push to your fork runs the
-tests and builds the Docker image. Nothing deploys yet — the point is to
+tests and builds the Docker image. Nothing deploys yet; the point is to
 watch a pipeline run and learn what each part does.
 
 ## What you will learn
@@ -15,12 +15,12 @@ watch a pipeline run and learn what each part does.
 ## Prerequisites
 
 - Lab 01 done: the app runs locally, tests pass, your change is pushed
-- A fork of this repository (Lab 00) — the workflow runs on your fork
+- A fork of this repository (Lab 00); the workflow runs on your fork
 
 ## What a pipeline is
 
 A pipeline is a list of steps that runs automatically when something
-happens — here, when you push. GitHub Actions runs it on a fresh virtual
+happens: here, when you push. GitHub Actions runs it on a fresh virtual
 machine called a **runner**, which GitHub provides for free on public
 repositories. The pipeline is defined in a YAML file under
 `.github/workflows/`. Each file is one workflow; each workflow has jobs;
@@ -32,7 +32,7 @@ This lab's pipeline has one job with five steps:
 2. Set up Python 3.12.
 3. Install the dependencies and run the tests.
 4. Set up Docker Buildx (the tool that builds images on the runner).
-5. Build the Docker image — but do not push it anywhere yet.
+5. Build the Docker image: but do not push it anywhere yet.
 
 The file that defines it is `pipeline.yml` in this directory. Read it before
 you copy it: every line is commented, and the lab explains each step below.
@@ -70,7 +70,7 @@ Copy the file into your fork's workflows directory:
 ```bash
 cp labs/02-first-pipeline/pipeline.yml .github/workflows/pipeline.yml
 git add .github/workflows/pipeline.yml
-git commit -m "Lab 02: first pipeline — test and build"
+git commit -m "Lab 02: first pipeline, test and build"
 git push
 ```
 
@@ -85,7 +85,7 @@ steps run in order; a green check means the step passed.
 Click into the `Run the app tests` step. You should see the same 5 tests
 you ran locally in Lab 01, passing on the runner. Then look at the
 `Build the Docker image` step: it builds the image from `app/Dockerfile`
-and stops there, because `push: false` — the image is built and then thrown
+and stops there, because `push: false`; the image is built and then thrown
 away. Lab 03 is where it goes somewhere.
 
 ### 4. Break it on purpose, then fix it
@@ -93,7 +93,7 @@ away. Lab 03 is where it goes somewhere.
 A pipeline you have never seen fail is a pipeline you do not trust. Break
 one test and watch the run go red:
 
-In `app/tests/test_app.py`, change one assertion — for example, in
+In `app/tests/test_app.py`, change one assertion, for example, in
 `test_health_returns_ok_json`, change `"status": "ok"` to
 `"status": "broken"`. Commit and push.
 
@@ -107,7 +107,7 @@ Now revert the change, commit, and push again. The run goes green.
 
 Open the green run and click through the steps once more. Notice:
 
-- The runner is a fresh machine every time — nothing from the previous run
+- The runner is a fresh machine every time; nothing from the previous run
   survives. That is why the pipeline installs dependencies itself instead of
   assuming they are there.
 - Each step's logs show exactly what ran. When a step fails, the log is

@@ -1,19 +1,19 @@
 # Deploy on Friday
 
-Learn CI/CD and DevOps by shipping a real app — safely, on a Friday afternoon.
+Ship a small Flask app through a real pipeline, then ship a change on a Friday afternoon.
 
-Deploy on Friday is a set of hands-on labs for **novice to intermediate**
-learners. You take one small web app and deliver it — piece by piece, lab by
-lab — until a full change (a new feature, a new version, a new config) goes
-out through a pipeline, with tests, a scan, a staging check, an approval, and
-a way back. Every lab runs against real tools. Nothing here is simulated, and
-nothing here costs money.
+You take one small Flask app and push it through a real pipeline: tests, image scans, a staging check, an approval gate, blue-green and canary deploys, and a way back when a release goes sideways. By the capstone you're shipping a feature on a Friday afternoon, which is the one thing everybody says never to do. It's written for novice to intermediate folks. Everything runs on real tools, nothing is simulated, and it costs $0.
 
-It is the sequel to
-[Breaking Prod](https://github.com/NetworkNerd1337/Breaking-Prod): that
-project automated a network; this one automates shipping. The two labs share
-the same formula — one thing, progressively delivered, on your laptop — and
-the same audience.
+## The series
+
+This is one of six labs in the [Cloud Ops Series](https://ryanthomashuff.com/learning-labs/cloud-ops/). Same formula every time: one thing, built up lab by lab, on your laptop, for $0. Pick one, start at Lab 00, and go in order.
+
+1. [Breaking Prod](https://github.com/NetworkNerd1337/Breaking-Prod): network automation with Python, Netmiko and Ansible
+2. **Deploy on Friday** (this repo): CI/CD, shipping a Flask app through a real pipeline
+3. [State of Confusion](https://github.com/NetworkNerd1337/State-of-Confusion): Terraform and infrastructure as code, against LocalStack
+4. [Hallucination Station](https://github.com/NetworkNerd1337/Hallucination-Station): LLM apps on local models (RAG, evals, prompt injection)
+5. [Assume Breach](https://github.com/NetworkNerd1337/Assume-Breach): blue-team detection with Wazuh, Atomic Red Team and Sigma
+6. [CrashLoopBackOff](https://github.com/NetworkNerd1337/CrashLoopBackOff): Kubernetes, broken on purpose
 
 ## Who this is for
 
@@ -30,22 +30,22 @@ laptop and a free GitHub account.
 
 There is one demo app, and every lab after Lab 01 delivers it:
 
-- **Friday App** — a small Python Flask web app with two endpoints: `/`
+- **Friday App**: a small Python Flask web app with two endpoints: `/`
   (a page showing the app version) and `/health` (JSON with status and
   version). The version string is how you *see* a deploy land: when the
   version on the page changes, the new code is live.
 
-The labs follow one spine — the same app, progressively delivered:
+The labs follow one spine; the same app, progressively delivered:
 
 | Lab | What you do | What you learn |
 | --- | ----------- | -------------- |
-| [00 — Setup](labs/00-setup/README.md) | Install Git, Docker, Python; verify your machine | The toolchain, and how to prove it works |
-| [01 — The App](labs/01-the-app/README.md) | Run the demo app locally, change it, test it | The app, Flask basics, pytest |
-| [02 — First Pipeline](labs/02-first-pipeline/README.md) | Build your first GitHub Actions workflow | Pipelines, jobs, steps, runners |
-| [03 — Images & Registries](labs/03-images-and-registries/README.md) | Push the image to GHCR, tag by commit | Docker images, registries, versioning |
-| [04 — Environments](labs/04-environments/README.md) | Staging vs prod, promotion, approval gate | Environments, promotion, manual approval |
-| [05 — Deploy Strategies](labs/05-deploy-strategies/README.md) | Blue-green and canary behind nginx | Traffic switching, health gates, rollback |
-| [06 — Safety Nets](labs/06-safety-nets/README.md) | Secrets, image scanning, branch protection | Trivy, secrets hygiene, safe failure |
+| [00: Setup](labs/00-setup/README.md) | Install Git, Docker, Python; verify your machine | The toolchain, and how to prove it works |
+| [01: The App](labs/01-the-app/README.md) | Run the demo app locally, change it, test it | The app, Flask basics, pytest |
+| [02: First Pipeline](labs/02-first-pipeline/README.md) | Build your first GitHub Actions workflow | Pipelines, jobs, steps, runners |
+| [03: Images & Registries](labs/03-images-and-registries/README.md) | Push the image to GHCR, tag by commit | Docker images, registries, versioning |
+| [04: Environments](labs/04-environments/README.md) | Staging vs prod, promotion, approval gate | Environments, promotion, manual approval |
+| [05: Deploy Strategies](labs/05-deploy-strategies/README.md) | Blue-green and canary behind nginx | Traffic switching, health gates, rollback |
+| [06: Safety Nets](labs/06-safety-nets/README.md) | Secrets, image scanning, branch protection | Trivy, secrets hygiene, safe failure |
 | [Capstone](labs/capstone/README.md) | Ship a real feature on a Friday afternoon | Everything, end to end |
 
 Each lab is self-contained: its own README, its own files, and a "Check your
@@ -88,7 +88,7 @@ git clone https://github.com/NetworkNerd1337/Deploy-on-Friday.git
 cd Deploy-on-Friday
 ```
 
-Then open [Lab 00 — Setup](labs/00-setup/README.md) and go in order. The labs
+Then open [Lab 00: Setup](labs/00-setup/README.md) and go in order. The labs
 build on each other; skipping ahead works, but you will miss the part where
 the pieces connect.
 
@@ -97,17 +97,17 @@ the pieces connect.
 This project exists because the knowledge to ship software should not be
 locked behind a paywall or a certification. Nothing here is sold. If it helps
 you, the best way to pay it back is to share it with someone who needs it, or
-to open an issue when something is wrong — see [CONTRIBUTING.md](CONTRIBUTING.md).
+to open an issue when something is wrong, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contributing
 
 Found a mistake, a command that failed, or a confusing explanation? Open an
-issue — that is how the labs get better. See [CONTRIBUTING.md](CONTRIBUTING.md)
+issue: that is how the labs get better. See [CONTRIBUTING.md](CONTRIBUTING.md)
 for how. Never paste credentials, tokens, or real IP addresses or hostnames
 into an issue.
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE).
+Apache License 2.0, see [LICENSE](LICENSE).
 
 Copyright 2026 Ryan Thomas Huff.

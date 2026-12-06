@@ -1,10 +1,10 @@
-# Deploy workflow — build once, prove in staging, promote to production.
+# Deploy workflow: build once, prove in staging, promote to production.
 #
 # This is the workflow Lab 04 installs. The build job builds the image once
 # and pushes two tags: sha-<short-sha> and staging. deploy-staging
 # smoke-tests the staging tag. deploy-prod runs only after staging passed
 # and a reviewer approved it, and promotes the SAME image by retagging it
-# as stable — it never rebuilds.
+# as stable: it never rebuilds.
 
 name: Deploy
 

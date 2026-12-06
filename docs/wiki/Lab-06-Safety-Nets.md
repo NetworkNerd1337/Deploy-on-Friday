@@ -1,4 +1,4 @@
-# Lab 06 — Safety Nets
+# Lab 06: Safety Nets
 
 Make the pipeline refuse to ship bad code, make secrets impossible to leak by accident, and practice the two skills every on-call engineer needs: the rollback and the postmortem.
 
@@ -6,11 +6,11 @@ Make the pipeline refuse to ship bad code, make secrets impossible to leak by ac
 
 | Time | Level | You need first |
 | --- | --- | --- |
-| 1–2 hours | Intermediate | Lab 05 done (you have switched traffic and rolled back by hand). |
+| 1 to 2 hours | Intermediate | Lab 05 done (you have switched traffic and rolled back by hand). |
 
 ## What it teaches
 
-- The three secrets rules: never commit a secret, use the token GitHub gives you (`GITHUB_TOKEN`), and keep real secrets in repository secrets — never in workflow files.
+- The three secrets rules: never commit a secret, use the token GitHub gives you (`GITHUB_TOKEN`), and keep real secrets in repository secrets, never in workflow files.
 - How image scanning with Trivy fits into a pipeline: build, scan, and only push if no `CRITICAL` or `HIGH` vulnerability is found.
 - How branch protection turns good practice into a rule GitHub enforces.
 - How to write a blameless postmortem: name systems and decisions, never people.
@@ -31,7 +31,7 @@ The complete steps live in the repository: [labs/06-safety-nets/README.md](https
 
 - **The scan fails.** That is a finding, not a lab failure. Read the table: each row names the package, the installed version, the fixed version, and the CVE. The fix is usually to update the base image or a dependency, rebuild, and scan again.
 - **The scan cannot find the image.** The scan job builds with `load: true` so the image exists on the runner. If the build step changes, the scan has nothing to scan.
-- **Branch protection does not refuse your push.** Check the rule targets `main`, requires the `test` status check, and blocks force pushes — and push to `main` directly, not to a branch.
+- **Branch protection does not refuse your push.** Check the rule targets `main`, requires the `test` status check, and blocks force pushes, and push to `main` directly, not to a branch.
 - **A secret in a workflow file.** If you ever paste a token into a workflow file, rotate it immediately: anyone who can read the repository can read the token, including from Git history after you delete it.
 
 **Next:** [Capstone](Capstone)
