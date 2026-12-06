@@ -2,12 +2,6 @@
 
 What comes next after v1. Everything here is planned, not done; a public list of what comes next, not a promise of when.
 
-> **Purpose:** where this project goes after the eight labs.
-
-| | Time | Level | You need first |
-| --- | --- | --- | --- |
-| This page | 2 minutes | none | Nothing |
-
 ## Next
 
 - **Kubernetes deploy target**: take the same app and the same pipeline and land it on a local cluster (kind or k3s): Deployments, Services, Ingress, and a rolling update you can watch. Builds directly on Lab 05.

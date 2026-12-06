@@ -2,13 +2,9 @@
 
 Give the app two places to live, staging and production, and make promotion the only way code reaches production.
 
-> **Purpose:** staging proves a build; production only ever receives a build staging already proved.
+Intermediate, 1 to 2 hours, after Lab 03 (the pipeline publishes `sha-` tags to GHCR). Staging proves a build; production only ever receives a build staging already proved.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| 1 to 2 hours | Intermediate | Lab 03 done (the pipeline publishes `sha-` tags to GHCR). |
-
-## What it teaches
+## Key ideas
 
 - What a GitHub environment is, and what protection rules do, especially the approval gate on production.
 - The promotion pattern: retag the tested image, never rebuild it. If the pipeline rebuilt the image, the thing in production would not be the thing staging tested.
@@ -18,14 +14,14 @@ Give the app two places to live, staging and production, and make promotion the 
 
 The complete steps live in the repository: [labs/04-environments/README.md](https://github.com/NetworkNerd1337/Deploy-on-Friday/blob/main/labs/04-environments/README.md). The short version: create `staging` and `production` environments in your fork, put a required reviewer on `production`, install `deploy.yml`, push, watch staging deploy and smoke-test, approve production, and run both environments locally on ports 8080 and 80.
 
-## What success looks like
+## How you know it worked
 
 - The `deploy-staging` job is green and its log shows a healthy `/health` response.
 - The run paused for approval before `deploy-prod`, and you approved it.
 - The `deploy-prod` job retagged the tested image as `stable`.
 - Staging answers on port 8080, production on port 80, both with the same version.
 
-## Common gotchas
+## Easy ways to go wrong
 
 - **The run never pauses for approval.** The reviewer must be set on the `production` environment, not on the workflow. Check Settings → Environments → production → Required reviewers.
 - **The prod job runs without staging.** It cannot: `deploy-prod` has `needs: deploy-staging`. If staging failed, the pipeline stops there. That wall is the feature.

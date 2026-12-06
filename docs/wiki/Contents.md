@@ -2,12 +2,6 @@
 
 Every page in this wiki, grouped by theme.
 
-> **Purpose:** find the page you need without guessing where it lives.
-
-| | Time | Level | You need first |
-| --- | --- | --- | --- |
-| This page | 2 minutes | none | Nothing |
-
 ## Start here
 
 - [Home](Home): what Deploy on Friday is, who it is for, and where to start.

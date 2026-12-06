@@ -1,20 +1,10 @@
 # Lab 01: The App
 
-## Objective
+Run the demo app on your own machine, read its code until you understand every line, make your first change, and prove the change with a test.
 
-Run the demo app on your own machine, read its code until you understand
-every line, make your first change, and prove the change with a test.
+You'll learn what the Friday App is and what its two endpoints do, why the version string is the thing a deploy changes, and how to run a Flask app and its tests locally.
 
-## What you will learn
-
-- What the Friday App is and what its two endpoints do
-- How the version string is the thing a deploy changes
-- How to run a Flask app and its tests locally
-
-## Prerequisites
-
-- Lab 00 done: toolchain installed and verified
-- The repository cloned, virtual environment activated
+Lab 00 should be done (toolchain installed and verified), with the repository cloned and your virtual environment activated.
 
 ## The app
 
@@ -172,7 +162,7 @@ git push
 Pushing to your fork is safe; nothing deploys yet. There is no pipeline
 until Lab 02.
 
-## Expected output
+## Sample output
 
 - `http://127.0.0.1:5000/` shows the homepage with your tagline and version
   `1.0.1`
@@ -181,7 +171,7 @@ until Lab 02.
 - `python3 -m pytest app/tests -v` shows 5 passed
 - Your change is committed and pushed to your fork
 
-## Check your work
+## How to tell you're done
 
 - [ ] You can explain where the version comes from and what `/health` is for
 - [ ] The homepage shows your tagline and version `1.0.1`

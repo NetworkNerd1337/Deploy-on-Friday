@@ -2,11 +2,7 @@
 
 Ship a real feature end to end on a Friday afternoon, the way the whole series has been building toward: branch, pull request, CI, staging, approval, canary, verify, and then a rollback drill, because a deploy without a practiced way back is not finished.
 
-> **Purpose:** prove the whole delivery chain works by using it for real, and prove you can undo it.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 2 to 3 hours | Intermediate | Labs 00 to 06 done: pipeline, registry, environments, strategies, and safety nets all in place on your fork. |
+Set aside 2 to 3 hours, and have Labs 00 to 06 done with the pipeline, registry, environments, strategies and safety nets all in place on your fork. This is the whole delivery chain used for real, plus proof that you can undo it.
 
 ## What it teaches
 
@@ -18,11 +14,11 @@ Ship a real feature end to end on a Friday afternoon, the way the whole series h
 
 Add an **About page** to the Friday App: a new `/about` route showing the app version, the build SHA, and one line describing the latest change, plus a test for it, and a version bump to `1.1.0`.
 
-## Full steps
+## Walkthrough
 
 The complete steps live in the repository: [labs/capstone/README.md](https://github.com/NetworkNerd1337/Deploy-on-Friday/blob/main/labs/capstone/README.md). The short version: branch `feature/about-page`, implement the route, template, and test, open a pull request, let the pipeline (tests, then Trivy scan) go green, get it approved, merge, watch staging prove it, approve production, canary it through the Lab 05 proxy, verify with `verify.sh`, switch fully; then revert the merge, watch `/about` disappear, and restore it.
 
-## What success looks like
+## Done when
 
 - The pull request is green (tests and scan) and merged with an approval.
 - Staging serves `/about` with version `1.1.0`.
@@ -31,7 +27,7 @@ The complete steps live in the repository: [labs/capstone/README.md](https://git
 - `verify.sh` passes against the proxy after the rollout.
 - The revert removes `/about`; the re-revert brings it back.
 
-## Common gotchas
+## Where people get stuck
 
 - **The pull request cannot merge.** Branch protection requires a green pipeline and one approval. Check the Actions run first, then the approval.
 - **Staging does not show the About page.** The deploy workflow builds from `main`, make sure the merge actually landed before the run started.

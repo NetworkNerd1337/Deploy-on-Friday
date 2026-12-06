@@ -2,11 +2,7 @@
 
 The one app every lab delivers. A small Python Flask web app with two endpoints, built once in [Lab 01: The App](Lab-01-The-App) and shipped by every lab after it.
 
-> **Purpose:** know exactly what you are delivering before you deliver it.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 15 minutes | Novice | Nothing |
+Fifteen minutes to read, nothing needed first. Every lab adds one piece to this picture, so it helps to know the destination before you start walking.
 
 ## Diagram
 

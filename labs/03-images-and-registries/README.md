@@ -1,24 +1,12 @@
 # Lab 03: Images and Registries
 
-## Objective
+Put the Docker image somewhere a server can fetch it: push it to the GitHub Container Registry (GHCR), tagged by the commit that built it, and pull a specific version back down.
 
-Put the Docker image somewhere a server can fetch it: push it to the GitHub
-Container Registry (GHCR), tagged by the commit that built it, and pull a
-specific version back down.
+Three ideas to come away with. What a registry is and why the image doesn't live in Git. The difference between a tag and a digest. A versioning scheme that makes every build identifiable and rollback possible.
 
-## What you will learn
+You need Lab 02 done (the pipeline builds the image on every push) and `gh` authenticated from Lab 00.
 
-- What a container registry is, and why the image does not live in Git
-- The difference between a tag and a digest
-- A versioning scheme that makes every build identifiable and rollback
-  possible
-
-## Prerequisites
-
-- Lab 02 done: the pipeline builds the image on every push
-- `gh` authenticated (Lab 00)
-
-## Concepts
+## The concepts
 
 ### Image, tag, digest
 
@@ -168,7 +156,7 @@ known-good image instead of typing a tag from memory.
 - Pulling a nonexistent tag fails with `manifest unknown`
 - The package is public
 
-## Check your work
+## Did it work?
 
 - [ ] You can explain the difference between a tag and a digest
 - [ ] The pipeline pushed a `sha-` tag for your latest commit on `main`

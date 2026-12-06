@@ -2,12 +2,6 @@
 
 How to fix a page or a lab.
 
-> **Purpose:** the fastest contribution is a good issue; you do not need to write code to be useful here.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 5 minutes | Novice | Nothing |
-
 ## Reporting a mistake
 
 Something wrong, a command that failed, a confusing explanation, or a topic you wish was here? Open an issue on GitHub and include:

@@ -48,5 +48,5 @@ through a public issue.
 Check [ROADMAP.md](ROADMAP.md) first, if the idea is already listed as
 planned, say so in your issue and build from there. A new lab needs its own
 directory under `labs/`, a README with objective, prerequisites, steps,
-expected output, and a "Check your work" section, and it must deliver the
+expected output, and a closing check, and it must deliver the
 same demo app unless it says otherwise.

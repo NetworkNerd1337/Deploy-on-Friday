@@ -2,13 +2,9 @@
 
 Put the Docker image somewhere a server can fetch it: push it to the GitHub Container Registry, tagged by the commit that built it, and pull a specific version back down.
 
-> **Purpose:** an image is only useful if you can name the exact build you want, and get it back.
+Novice level, about an hour, after Lab 02 (the pipeline builds the image on every push). An image only helps if you can name the exact build you want and get it back.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 1 hour | Novice | Lab 02 done (the pipeline builds the image on every push). |
-
-## What it teaches
+## Key ideas
 
 - What a container registry is, and why the image does not live in Git.
 - The difference between a tag (a movable label) and a digest (the image's content hash, which never moves).
@@ -18,7 +14,7 @@ Put the Docker image somewhere a server can fetch it: push it to the GitHub Cont
 
 The complete steps live in the repository: [labs/03-images-and-registries/README.md](https://github.com/NetworkNerd1337/Deploy-on-Friday/blob/main/labs/03-images-and-registries/README.md). The short version: set `GHCR_OWNER` from your GitHub username, build and tag the image locally by short SHA, replace the pipeline with the lab's registry version (it adds a `publish` job that runs only on pushes to `main`), push, then pull the exact `sha-` tag back and run it.
 
-## What success looks like
+## The finish line
 
 - The `publish` job on `main` is green and pushes two tags.
 - `docker pull ghcr.io/<you>/friday-app:sha-<short-sha>` succeeds and the container's `/health` returns version `1.0.1`.

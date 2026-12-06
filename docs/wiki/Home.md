@@ -2,28 +2,9 @@
 
 Ship a small Flask app through a real pipeline, then ship a change on a Friday afternoon.
 
-You take one small Flask app and push it through a real pipeline: tests, image scans, a staging check, an approval gate, blue-green and canary deploys, and a way back when a release goes sideways. By the capstone you're shipping a feature on a Friday afternoon, which is the one thing everybody says never to do. It's written for novice to intermediate folks. Everything runs on real tools, nothing is simulated, and it costs $0.
+This wiki is the map: where to start, what each lab covers, and a few reference pages. The full overview, prerequisites and setup notes are in the [README](https://github.com/NetworkNerd1337/Deploy-on-Friday#readme). Deploy on Friday is one of six labs in the [Cloud Ops Series](https://ryanthomashuff.com/learning-labs/cloud-ops/).
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat)](https://github.com/NetworkNerd1337/Deploy-on-Friday/blob/main/LICENSE) [![CI](https://img.shields.io/github/actions/workflow/status/NetworkNerd1337/Deploy-on-Friday/ci.yml?branch=main&label=CI&style=flat)](https://github.com/NetworkNerd1337/Deploy-on-Friday/actions)
-
-## The series
-
-This is one of six labs in the [Cloud Ops Series](https://ryanthomashuff.com/learning-labs/cloud-ops/). Same formula every time: one thing, built up lab by lab, on your laptop, for $0. Pick one, start at Lab 00, and go in order.
-
-1. [Breaking Prod](https://github.com/NetworkNerd1337/Breaking-Prod): network automation with Python, Netmiko and Ansible
-2. **Deploy on Friday** (this repo): CI/CD, shipping a Flask app through a real pipeline
-3. [State of Confusion](https://github.com/NetworkNerd1337/State-of-Confusion): Terraform and infrastructure as code, against LocalStack
-4. [Hallucination Station](https://github.com/NetworkNerd1337/Hallucination-Station): LLM apps on local models (RAG, evals, prompt injection)
-5. [Assume Breach](https://github.com/NetworkNerd1337/Assume-Breach): blue-team detection with Wazuh, Atomic Red Team and Sigma
-6. [CrashLoopBackOff](https://github.com/NetworkNerd1337/CrashLoopBackOff): Kubernetes, broken on purpose
-
-## Who this is for
-
-- Developers who deploy by hand (or by hope) and want a pipeline instead.
-- Anyone who knows a little Python and wants to learn the delivery side of software: building, testing, scanning, and releasing it.
-- Anyone curious about DevOps who would rather learn it by shipping a real app than by reading about it.
-
-You do not need a cloud account, a server, or any hardware. You need a laptop and a free GitHub account.
 
 ## Pick a path
 
@@ -70,13 +51,3 @@ flowchart LR
 ```
 
 See [The Reference App](The-Reference-App) for the app itself: its endpoints, its version string, and what "healthy" looks like.
-
-## Free, and not for sale
-
-This project exists because the knowledge to ship software should not be locked behind a paywall or a certification. Nothing here is sold. If it helps you, the best way to pay it back is to share it with someone who needs it, or to open an issue when something is wrong.
-
-## Where this wiki comes from
-
-These pages live in the repository under `docs/wiki/`, and a workflow (`.github/workflows/wiki.yml`) publishes them here on every push to `main`. That means edits made in the wiki editor are overwritten. To fix a page, edit the file in `docs/wiki/` and open a pull request. See [Maintaining This Wiki](Maintaining-This-Wiki).
-
-**Next:** [The Reference App](The-Reference-App)

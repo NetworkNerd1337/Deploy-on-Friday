@@ -1,21 +1,10 @@
 # Lab 04: Environments
 
-## Objective
+Give the app two places to live, staging and production, and make promotion the only way code reaches production. Staging proves a build. Production only ever receives a build staging already proved.
 
-Give the app two places to live, staging and production, and make
-promotion the only way code reaches production. Staging proves a build;
-production only ever receives a build staging already proved.
+You'll learn what a GitHub environment is and what its protection rules do, the promotion pattern (retag the tested image, never rebuild it), and why production deploys need a human approval and how to ask for one.
 
-## What you will learn
-
-- What a GitHub environment is, and what protection rules do
-- The promotion pattern: retag the tested image, never rebuild it
-- Why production deploys need a human approval, and how to ask for one
-
-## Prerequisites
-
-- Lab 03 done: the pipeline publishes `sha-` tags to GHCR
-- `GHCR_OWNER` set in your shell (Lab 03, step 1)
+Prerequisites: Lab 03 done, so the pipeline publishes `sha-` tags to GHCR, and `GHCR_OWNER` set in your shell (Lab 03, step 1).
 
 ## Concepts
 
@@ -153,7 +142,7 @@ is the feature.
 Record what you deployed: which `sha-` tag went to staging, which to
 production, and who approved it, in `deploy-report.md` in this directory.
 
-## Expected output
+## Sample output
 
 - The `deploy-staging` job is green and its log shows a healthy `/health`
   response
@@ -162,7 +151,7 @@ production, and who approved it, in `deploy-report.md` in this directory.
 - Staging answers on port 8080, production on port 80, both with the same
   version
 
-## Check your work
+## How to tell you're done
 
 - [ ] The `staging` and `production` environments exist in your fork
 - [ ] Production requires your approval; staging does not

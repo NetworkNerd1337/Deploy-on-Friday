@@ -2,12 +2,6 @@
 
 Terms a novice will meet in these labs, in plain language.
 
-> **Purpose:** look a term up without leaving the wiki.
-
-| | Time | Level | You need first |
-| --- | --- | --- | --- |
-| This page | 5 minutes | none | Nothing |
-
 ## Delivery
 
 - **Pipeline**: a list of steps that runs automatically when something happens, usually a push. Defined in a YAML file under `.github/workflows/`.

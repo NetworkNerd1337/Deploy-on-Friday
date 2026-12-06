@@ -2,12 +2,6 @@
 
 Failure modes people actually hit in these labs: the symptom, the likely cause, and what to try. If yours isn't here, open an issue; that's how this page grows.
 
-> **Purpose:** fix it yourself before opening an issue.
-
-| | Time | Level | You need first |
-| --- | --- | --- | --- |
-| This page | 5 minutes | none | Nothing |
-
 ## Setup
 
 - **`docker run hello-world` fails with a permission error.** You were added to the `docker` group but have not logged out and back in since. Log out and back in, then try again.

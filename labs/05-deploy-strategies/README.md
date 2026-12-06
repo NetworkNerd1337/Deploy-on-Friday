@@ -1,25 +1,17 @@
 # Lab 05: Deploy Strategies
 
-## Objective
+Stop deploying by replacing the only copy of the app. Run two copies behind a reverse proxy, move traffic between them with a health check in front, and roll back in seconds when the new copy is bad.
 
-Stop deploying by replacing the only copy of the app. Run two copies behind
-a reverse proxy, move traffic between them with a health check in front, and
-roll back in seconds when the new copy is bad.
-
-## What you will learn
+What's in it:
 
 - What a reverse proxy and an upstream are
-- Blue-green, canary, and rolling deploys, and when to use each
+- Blue-green, canary and rolling deploys, and when to use each
 - How a health gate turns "deploy and pray" into "deploy and prove"
 - How to roll back without rebuilding anything
 
-## Prerequisites
+Finish Lab 04 first, so you know what staging and production are. You also want the app at version 1.0.1 (Lab 01): blue runs 1.0.0 and green runs 1.0.1, so you can see which copy is serving you.
 
-- Lab 04 done: you know what staging and production are
-- The app at version 1.0.1 (Lab 01), blue runs 1.0.0, green runs 1.0.1,
-  so you can see which copy is serving you
-
-## Concepts
+## The concepts
 
 ### The reverse proxy
 
@@ -47,7 +39,7 @@ rolling pattern is the same health gate applied one container at a time.
 
 Every switch in this lab is gated on `/health`. Before traffic moves to a
 new copy, `health-gate.sh` curls that copy's health endpoint until it
-answers `ok`: or gives up and refuses. A deploy that fails its health
+answers `ok`, or gives up and refuses. A deploy that fails its health
 check never receives traffic. That is the whole trick: the gate, not the
 switch, is what makes deploys safe.
 

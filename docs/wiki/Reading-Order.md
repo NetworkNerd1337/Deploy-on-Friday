@@ -2,12 +2,6 @@
 
 The core path through Deploy on Friday, in order. The labs build on each other, skipping ahead works, but you will miss the part where the pieces connect.
 
-> **Purpose:** the one path to follow from zero to the capstone, with a checkpoint at each step so you know when to move on.
-
-| | Time | Level | You need first |
-| --- | --- | --- | --- |
-| This page | 2 minutes | none | Nothing |
-
 Times are rough guides, not deadlines. Take as long as you need.
 
 ## The core path

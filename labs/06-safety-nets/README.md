@@ -1,24 +1,12 @@
 # Lab 06: Safety Nets
 
-## Objective
+Make the pipeline refuse to ship bad code, make secrets hard to leak by accident, and practice the two skills every on-call engineer needs: the rollback and the postmortem.
 
-Make the pipeline refuse to ship bad code, make secrets impossible to leak
-by accident, and practice the two skills every on-call engineer needs: the
-rollback and the postmortem.
+Along the way: how secrets work in GitHub Actions (and what never to commit), where Trivy image scanning fits in a pipeline, how branch protection turns good practice into a rule, and how to run a rollback drill and write a blameless postmortem.
 
-## What you will learn
+You need Lab 05 (you've switched traffic and rolled back by hand) and Lab 04 (staging and production environments exist).
 
-- How secrets work in GitHub Actions, and what never to commit
-- How image scanning with Trivy fits into a pipeline
-- How branch protection turns good practice into a rule
-- How to run a rollback drill and write a blameless postmortem
-
-## Prerequisites
-
-- Lab 05 done: you have switched traffic and rolled back by hand
-- Lab 04 done: staging and production environments exist
-
-## Concepts
+## Background
 
 ### Secrets
 
@@ -181,7 +169,7 @@ postmortems are shared with the team; this one is practice.
 - The drill's rollback restores version `1.0.0` on the proxy
 - `postmortem.md` exists and names a concrete process change
 
-## Check your work
+## Before you move on
 
 - [ ] You can explain what Trivy scans and where the gate sits
 - [ ] You can say the three secrets rules without looking

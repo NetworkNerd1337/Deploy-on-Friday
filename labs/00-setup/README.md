@@ -1,22 +1,10 @@
 # Lab 00: Setup
 
-## Objective
+Install everything the later labs need, and prove each piece works before you depend on it.
 
-Install everything the later labs need, and prove each piece works before you
-depend on it.
+That means Docker, Python, Git and the GitHub CLI, plus a sense of why each one is here and how to check an install instead of assuming it worked. Set aside about 30 minutes.
 
-## What you will learn
-
-- What the Deploy on Friday toolchain is and why each piece is there
-- How to install Docker, Python, Git, and the GitHub CLI
-- How to verify an install instead of assuming it worked
-
-## Prerequisites
-
-- A Linux machine (or Windows with WSL2) with internet access
-- A user account that can use `sudo`
-- A free GitHub account
-- About 30 minutes
+You need a Linux machine (or Windows with WSL2) with internet access, a user account that can use `sudo`, and a free GitHub account.
 
 ## Steps
 
@@ -118,7 +106,7 @@ shell prompt does not show `(.venv)`, run `source .venv/bin/activate` again.
 bash labs/00-setup/check-env.sh
 ```
 
-## Expected output
+## What you should see
 
 The check script prints one line per item, then a summary. On a ready machine
 it looks like this:
@@ -142,7 +130,7 @@ Your machine is ready for Lab 01.
 The exact versions and your username will differ. What matters is that every
 line says PASS. A FAIL line tells you what to fix and usually how.
 
-## Check your work
+## How to tell you're done
 
 - [ ] `docker run --rm hello-world` prints `Hello from Docker!`
 - [ ] `python3 --version` prints 3.11 or later

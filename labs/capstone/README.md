@@ -1,25 +1,10 @@
 # Capstone: The Friday Deploy
 
-## Objective
+Ship a real feature end to end on a Friday afternoon, the way the whole series has been building toward: branch, pull request, CI, staging, approval, canary, verify, and then a rollback drill. A deploy without a practiced way back isn't finished.
 
-Ship a real feature end to end on a Friday afternoon, the way the whole
-series has been building toward: branch, pull request, CI, staging,
-approval, canary, verify, and then a rollback drill, because a deploy
-without a practiced way back is not finished.
+This is where Labs 01 to 06 click together into one delivery. You ship a feature, not just code, and you find out that a Friday deploy is safe when every step is gated and reckless when any step is skipped.
 
-## What you will learn
-
-- How the pieces from Labs 01 to 06 fit together into one delivery
-- How to ship a feature, not just code
-- That a Friday deploy is safe when every step is gated, and reckless
-  when any step is skipped
-
-## Prerequisites
-
-- Labs 00 to 06 done: pipeline, registry, environments, strategies, and
-  safety nets all in place on your fork
-- Branch protection on `main` (Lab 06): pull requests, green tests, one
-  approval
+Labs 00 to 06 need to be done, with the pipeline, registry, environments, strategies and safety nets all in place on your fork. Branch protection on `main` (Lab 06) should require pull requests, green tests and one approval.
 
 ## The feature
 
@@ -186,7 +171,7 @@ on the proxy. Then tear the lab down:
 cd labs/05-deploy-strategies && docker compose down
 ```
 
-## Expected output
+## What you should see
 
 - The pull request is green (tests and scan) and merged with an approval
 - Staging serves `/about` with version `1.1.0`
@@ -195,7 +180,7 @@ cd labs/05-deploy-strategies && docker compose down
 - `verify.sh` passes against the proxy after the rollout
 - The revert removes `/about`; the re-revert brings it back
 
-## Check your work
+## Before you move on
 
 - [ ] The About page exists, is tested, and shows version `1.1.0`
 - [ ] Every gate held: tests, scan, staging, approval, canary

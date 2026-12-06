@@ -2,13 +2,9 @@
 
 Stop deploying by replacing the only copy of the app. Run two copies behind a reverse proxy, move traffic between them with a health check in front, and roll back in seconds when the new copy is bad.
 
-> **Purpose:** the switch is easy; the health gate in front of it is what makes deploys safe.
+Intermediate, 1 to 2 hours, once you know what staging and production are (Lab 04). Switching traffic is the easy part. The health gate in front of the switch is what makes deploys safe.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| 1 to 2 hours | Intermediate | Lab 04 done (you know what staging and production are). |
-
-## What it teaches
+## What you'll pick up
 
 - What a reverse proxy and an upstream are: users talk to nginx on port 80 and never see the app containers directly.
 - Blue-green, canary, and rolling deploys, and when to use each.
@@ -29,7 +25,7 @@ flowchart LR
 
 The solid line is live traffic; the dotted line is the copy waiting for its turn. `switch.sh` moves the solid line. `rollback.sh` moves it back.
 
-## Full steps
+## Walkthrough
 
 The complete steps live in the repository: [labs/05-deploy-strategies/README.md](https://github.com/NetworkNerd1337/Deploy-on-Friday/blob/main/labs/05-deploy-strategies/README.md). The short version: start blue, green, and the proxy; check each copy directly, then through the proxy; switch traffic to green after gating it; run a canary with the 90/10 config and count the split; then run the rollback drill, make green unhealthy, watch the gate refuse it, roll back, and fix green.
 

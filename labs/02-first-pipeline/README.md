@@ -1,21 +1,10 @@
 # Lab 02: First Pipeline
 
-## Objective
+Build your first GitHub Actions workflow: every push to your fork runs the tests and builds the Docker image. Nothing deploys yet. The point is to watch a pipeline run and learn what each part does.
 
-Build your first GitHub Actions workflow: every push to your fork runs the
-tests and builds the Docker image. Nothing deploys yet; the point is to
-watch a pipeline run and learn what each part does.
+By the end you can say what a workflow, a job, a step and a runner are, match a workflow file to the run you see on GitHub, and read a failed run to find the step that broke.
 
-## What you will learn
-
-- What a workflow, a job, a step, and a runner are
-- How a workflow file maps to the run you see on GitHub
-- How to read a failed run and find which step broke
-
-## Prerequisites
-
-- Lab 01 done: the app runs locally, tests pass, your change is pushed
-- A fork of this repository (Lab 00); the workflow runs on your fork
+Before you start: Lab 01 done (the app runs locally, tests pass, your change is pushed), and the fork of this repository from Lab 00. The workflow runs on your fork.
 
 ## What a pipeline is
 
@@ -32,7 +21,7 @@ This lab's pipeline has one job with five steps:
 2. Set up Python 3.12.
 3. Install the dependencies and run the tests.
 4. Set up Docker Buildx (the tool that builds images on the runner).
-5. Build the Docker image: but do not push it anywhere yet.
+5. Build the Docker image, but do not push it anywhere yet.
 
 The file that defines it is `pipeline.yml` in this directory. Read it before
 you copy it: every line is commented, and the lab explains each step below.
@@ -120,7 +109,7 @@ Open the green run and click through the steps once more. Notice:
 - The `Build the Docker image` step completes without pushing anything
 - A deliberate test break turns the run red; reverting it turns it green
 
-## Check your work
+## Before you move on
 
 - [ ] `.github/workflows/pipeline.yml` exists in your fork
 - [ ] A run of the Pipeline workflow is green on your fork

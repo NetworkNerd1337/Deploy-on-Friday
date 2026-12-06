@@ -2,22 +2,18 @@
 
 Install Git, Docker, Python, and the GitHub CLI, fork the repository, and prove each piece works before you depend on it.
 
-> **Purpose:** a machine you can trust, checked; not assumed.
+About 30 minutes, novice level. You need a Linux machine (or WSL2) and a free GitHub account. The goal is a machine you can trust because you checked it.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 30 minutes | Novice | A Linux machine (or WSL2), a free GitHub account. |
-
-## What it teaches
+## What's in it
 
 - What the Deploy on Friday toolchain is and why each piece is there: Docker builds and runs the containers, Python runs the app and the tests, Git carries the code, and the GitHub CLI proves your GitHub login from the terminal.
 - How to verify an install instead of assuming it worked; the habit every later lab depends on.
 
-## Full steps
+## Walkthrough
 
 The complete steps live in the repository: [labs/00-setup/README.md](https://github.com/NetworkNerd1337/Deploy-on-Friday/blob/main/labs/00-setup/README.md). The short version: install Docker, Python 3.11+, Git, and the GitHub CLI; log in with `gh auth login`; fork the repository; clone your fork; install the Python packages in a virtual environment; then run `bash labs/00-setup/check-env.sh`.
 
-## What success looks like
+## Done when
 
 - `docker run --rm hello-world` prints `Hello from Docker!`.
 - `gh auth status` shows you logged in to github.com.
