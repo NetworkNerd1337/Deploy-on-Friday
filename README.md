@@ -101,6 +101,14 @@ locked behind a paywall or a certification. Nothing here is sold. If it helps
 you, the best way to pay it back is to share it with someone who needs it, or
 to open an issue when something is wrong, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Answers
+
+**Spoiler warning.** This repo has no answer key, so there is no file to avoid. The lab folders hold the working pipeline and Compose files you run, and `labs/capstone/verify.sh` reports pass or fail without giving the fix.
+
+Reading ahead in a lab's README can still give away its steps, so work through the labs in order.
+
+Try each lab on your own first. Using these when you are truly stuck is fine.
+
 ## Contributing
 
 Found a mistake, a command that failed, or a confusing explanation? Open an
